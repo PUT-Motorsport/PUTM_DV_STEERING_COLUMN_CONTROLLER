@@ -13,3 +13,9 @@
 [submodule "steering/PUTM_DV_CAN_LIBRARY_RAII"]
 	path = steering/PUTM_DV_CAN_LIBRARY_RAII
 	url = git@github.com:PUT-Motorsport/PUTM_DV_CAN_LIBRARY_RAII.git
+[submodule "odrive_test_can/components"]
+	path = odrive_test_can/components
+	url = git@github.com:PUT-Motorsport/PUTM_VP_CAN_LIBRARY_RAII.git
+[submodule "odrive_test_can/Components/PUTM_VP_CAN_LIBRARY_RAII"]
+	path = odrive_test_can/Components/PUTM_VP_CAN_LIBRARY_RAII
+	url = git@github.com:PUT-Motorsport/PUTM_VP_CAN_LIBRARY_RAII.git
