@@ -177,7 +177,7 @@ private:
 public: 
   Node();
   void set_controller_mode();
-  double calculate_displacement(double desired_steer_angle);
+  double calculate_displacement(float desired_steer_angle);
   void fast_startup();
   void startup_procedure();
   void set_trap_traj_limits();

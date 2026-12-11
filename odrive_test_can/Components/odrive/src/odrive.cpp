@@ -13,6 +13,17 @@ using namespace std::chrono_literals;
 
 using namespace Odrive;
 
+constexpr float MaxSteeringAngle = 19.5;
+constexpr float MaxTravelAngle = MaxSteeringAngle * 2;
+
+constexpr float OdriveLeftboundaries = -2.1;
+constexpr float OdriveRightboundaries = 2.3;
+
+constexpr float OdriveMaxTravelAngle =
+    ((-OdriveLeftboundaries) + OdriveRightboundaries) * 360;
+constexpr float AngleRatio = OdriveMaxTravelAngle / MaxTravelAngle;
+constexpr float DisAngleRation = MaxTravelAngle / OdriveMaxTravelAngle;
+
 // void Node::SteeringAngleCallback(const std_msgs::Float64::ConstPtr& angle)
 // {
 //     if(sem1.State == Communication::semafora::AS_MODE)
@@ -118,9 +129,13 @@ void Node::set_trap_traj_limits()
     can_tx.transmit(trajAccelDecelLimits);
 }
 
-double Node::calculate_displacement(double desired_steer_angle)
-{
-    return desired_steer_angle;
+double Node::calculate_displacement(float desired_steer_angle) {
+  desired_steer_angle =
+      std::clamp(desired_steer_angle, -MaxSteeringAngle, MaxSteeringAngle);
+  // std::cout << "Desired steer angle = " << desired_steer_angle << '\n';
+  float calculatedPosition = desired_steer_angle * AngleRatio;
+  // std::cout << "Calculated Position = " << calculatedPosition/360 << '\n';
+  return (calculatedPosition / 360);
 }
 
 bool Node::check_for_timeout(){
@@ -131,16 +146,6 @@ bool Node::check_for_timeout(){
     // }
     return true;
 }
-
-constexpr float MaxSteeringAngle = 19.5;
-constexpr float MaxTravelAngle = MaxSteeringAngle * 2;
-
-constexpr float OdriveLeftboundaries = -2.1;
-constexpr float OdriveRightboundaries = 2.3;
-
-constexpr float OdriveMaxTravelAngle = ((-OdriveLeftboundaries) + OdriveRightboundaries) * 360;
-constexpr float AngleRatio = OdriveMaxTravelAngle / MaxTravelAngle;
-constexpr float DisAngleRation = MaxTravelAngle / OdriveMaxTravelAngle;
 
 Node::Node() {
     // while ((axis_state != Axis_state::IDLE) &&
