@@ -11,7 +11,6 @@ add_executable(odrive_test_can)
 target_sources(odrive_test_can
     PRIVATE
         src/main.cpp
-        src/steering_column_controller.cpp
 )
 
 target_include_directories(odrive_test_can
